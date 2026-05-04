@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell">
+        <section class="panel">
+            <p class="eyebrow">Photographer matches</p>
+            <h1>Results for {{ location }}</h1>
+
+            {% if data %}
+                <div class="results">
+                    {% for row in data %}
+                        <article class="result-card">
+                            <div>
+                                <h2>{{ row[1] }}</h2>
+                                <p class="muted">{{ row[4] }} photographer in {{ row[2] }}</p>
+                            </div>
+                            <div class="result-actions">
+                                <p class="price">Rs. {{ row[3] }}<span>/hour</span></p>
+                                <form action="{{ url_for('add_to_cart', photographer_id=row[0]) }}" method="post">
+                                    <button type="submit">Add to Cart</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No photographers found for this location.</p>
+            {% endif %}
+
+            <a class="button secondary" href="{{ url_for('search') }}">Search Again</a>
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

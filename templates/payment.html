@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell">
+        <section class="panel payment-panel">
+            <p class="eyebrow">Secure demo checkout</p>
+            <h1>Fake Payment</h1>
+            <p class="muted">This is a demo payment page. No real money is charged.</p>
+
+            <div class="payment-summary">
+                {% for photographer in photographers %}
+                    <p>{{ photographer[1] }} <span>Rs. {{ photographer[3] }}</span></p>
+                {% endfor %}
+                <p class="summary-total">Total <span>Rs. {{ total }}</span></p>
+            </div>
+
+            <form action="{{ url_for('payment') }}" method="post">
+                <label for="card_name">Card Name</label>
+                <input id="card_name" type="text" name="card_name" placeholder="Demo User" required>
+
+                <label for="card_number">Card Number</label>
+                <input id="card_number" type="text" name="card_number" placeholder="4242 4242 4242 4242" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="expiry">Expiry</label>
+                        <input id="expiry" type="text" name="expiry" placeholder="12/30" required>
+                    </div>
+                    <div>
+                        <label for="cvv">CVV</label>
+                        <input id="cvv" type="text" name="cvv" placeholder="123" required>
+                    </div>
+                </div>
+
+                <button type="submit">Pay and Book</button>
+            </form>
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

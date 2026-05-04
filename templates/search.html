@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Photographers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell">
+        <section class="panel form-panel">
+            <p class="eyebrow">Search directory</p>
+            <h1>Find photographers near you</h1>
+            <p class="muted">Enter a city to see matching photographers, prices, and specializations.</p>
+            <form action="{{ url_for('search') }}" method="get">
+                <label for="location">Location</label>
+                <input id="location" type="text" name="location" placeholder="Mumbai, Pune..." required>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

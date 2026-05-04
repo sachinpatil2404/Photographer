@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Photographer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="panel form-panel">
+            <p class="eyebrow">Photographer profile</p>
+            <h1>Add Photographer</h1>
+            <p class="muted">Add your location, pricing, and specialization details so customers can book you.</p>
+            <form action="{{ url_for('add_photographer') }}" method="post">
+                <label for="location">Location</label>
+                <input id="location" type="text" name="location" required>
+
+                <label for="price">Price Per Hour</label>
+                <input id="price" type="number" name="price" min="0" required>
+
+                <label for="specialization">Specialization</label>
+                <input id="specialization" type="text" name="specialization" required>
+
+                <button type="submit">Save Photographer</button>
+            </form>
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

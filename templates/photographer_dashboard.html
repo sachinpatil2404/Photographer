@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photographer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell wide-shell">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="panel dashboard-hero">
+            <div>
+                <p class="eyebrow">Photographer workspace</p>
+                <h1>Hello, {{ session.get('user_name') }}</h1>
+                <p class="muted">Track your booking requests, customer details, and photographer profile from one clean dashboard.</p>
+            </div>
+            <a class="button" href="{{ url_for('add_photographer') }}">Add Profile Details</a>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="stat-card">
+                <span>{{ profiles|length }}</span>
+                <p>Profile Listings</p>
+            </article>
+            <article class="stat-card">
+                <span>{{ bookings|length }}</span>
+                <p>Total Bookings</p>
+            </article>
+            <article class="stat-card">
+                <span>Rs. {{ total_revenue }}</span>
+                <p>Expected Revenue</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">Your photographer profile</p>
+            <h1>Listing Details</h1>
+
+            {% if profiles %}
+                <div class="photographer-grid compact-grid">
+                    {% for profile in profiles %}
+                        <article class="photographer-card">
+                            <div class="avatar">{{ session.get('user_name')[0] }}</div>
+                            <p class="eyebrow">{{ profile[3] }}</p>
+                            <h3>{{ session.get('user_name') }}</h3>
+                            <p class="muted">{{ profile[1] }}</p>
+                            <p class="card-price">Rs. {{ profile[2] }}<span>/hour</span></p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">You have not added your photographer profile yet.</p>
+                <a class="button" href="{{ url_for('add_photographer') }}">Create Profile</a>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">Customer bookings</p>
+            <h1>People Who Booked You</h1>
+
+            {% if bookings %}
+                <div class="booking-table">
+                    <div class="table-row table-head">
+                        <span>Customer</span>
+                        <span>Email</span>
+                        <span>Service</span>
+                        <span>Date</span>
+                        <span>Price</span>
+                    </div>
+                    {% for booking in bookings %}
+                        <div class="table-row">
+                            <span>{{ booking[1] }}</span>
+                            <span>{{ booking[2] }}</span>
+                            <span>{{ booking[5] }} in {{ booking[3] }}</span>
+                            <span>{{ booking[6] }}</span>
+                            <span>Rs. {{ booking[4] }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">No customer bookings yet. Once customers complete fake payment, their details will appear here.</p>
+            {% endif %}
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

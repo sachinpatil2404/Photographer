@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotographerClub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+    {% include "_nav.html" %}
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=80">
+                <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                {% if user_summary %}
+                    <p class="eyebrow">Welcome back, {{ user_summary.name }}</p>
+                    {% if user_summary.role == 'photographer' %}
+                        <h1>Your photographer workspace is ready.</h1>
+                        <p>Review customer bookings, manage your photographer profile, and keep your availability details up to date.</p>
+                    {% else %}
+                        <h1>Your photography bookings start here.</h1>
+                        <p>Manage your cart, review bookings, or choose another photographer for your next event.</p>
+                    {% endif %}
+                {% else %}
+                    <p class="eyebrow">Professional photography, city by city</p>
+                    <h1>PhotographerClub brings your perfect shoot closer.</h1>
+                    <p>Search trusted photographers by location, compare hourly pricing, and find a specialist for weddings, portraits, events, and more.</p>
+                {% endif %}
+                <div class="actions">
+                    {% if session.get('role') == 'photographer' %}
+                        <a class="button" href="{{ url_for('photographer_dashboard') }}">Open Dashboard</a>
+                        <a class="button secondary" href="{{ url_for('add_photographer') }}">Update Profile</a>
+                    {% elif session.get('role') == 'customer' %}
+                        <a class="button" href="{{ url_for('search') }}">Find Photographers</a>
+                        <a class="button secondary" href="{{ url_for('cart') }}">View Cart</a>
+                    {% else %}
+                        <a class="button" href="{{ url_for('login') }}">Login</a>
+                        <a class="button secondary" href="{{ url_for('register') }}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        {% if user_summary %}
+            <section class="section">
+                <div class="account-panel">
+                    <div>
+                        <p class="eyebrow">Account dashboard</p>
+                        <h2>Hello, {{ user_summary.name }}</h2>
+                        <p class="muted">Here is your current activity on PhotographerClub.</p>
+                    </div>
+                    <div class="account-stats">
+                        <article>
+                            <span>{{ user_summary.role }}</span>
+                            <p>Account Role</p>
+                        </article>
+                        <article>
+                            {% if user_summary.role == 'photographer' %}
+                                <span>{{ user_summary.profile_count }}</span>
+                                <p>Profile Listings</p>
+                            {% else %}
+                                <span>{{ user_summary.cart_count }}</span>
+                                <p>Cart Items</p>
+                            {% endif %}
+                        </article>
+                        <article>
+                            <span>{{ user_summary.booking_count }}</span>
+                            {% if user_summary.role == 'photographer' %}
+                                <p>Customer Bookings</p>
+                            {% else %}
+                                <p>Bookings</p>
+                            {% endif %}
+                        </article>
+                    </div>
+                    <div class="actions">
+                        {% if user_summary.role == 'photographer' %}
+                            <a class="button" href="{{ url_for('photographer_dashboard') }}">View Customer Bookings</a>
+                            <a class="button secondary solid" href="{{ url_for('add_photographer') }}">Manage Profile</a>
+                        {% else %}
+                            <a class="button" href="{{ url_for('cart') }}">View Cart</a>
+                            <a class="button secondary solid" href="{{ url_for('bookings') }}">My Bookings</a>
+                        {% endif %}
+                        <a class="button ghost" href="{{ url_for('logout') }}">Logout</a>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if session.get('role') == 'customer' %}
+            <section class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Available photographers</p>
+                    <h2>Choose a photographer and add them to your cart.</h2>
+                </div>
+
+                {% if photographers %}
+                    <div class="photographer-grid">
+                        {% for photographer in photographers %}
+                            <article class="photographer-card">
+                                <div class="avatar">{{ photographer[1][0] }}</div>
+                                <p class="eyebrow">{{ photographer[4] }}</p>
+                                <h3>{{ photographer[1] }}</h3>
+                                <p class="muted">{{ photographer[2] }}</p>
+                                <p class="card-price">Rs. {{ photographer[3] }}<span>/hour</span></p>
+                                <form action="{{ url_for('add_to_cart', photographer_id=photographer[0]) }}" method="post">
+                                    <button type="submit">Add to Cart</button>
+                                </form>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="muted">No photographers are available yet.</p>
+                {% endif %}
+            </section>
+        {% elif not session.get('user_id') %}
+            <section class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">How it works</p>
+                    <h2>A polished booking flow for customers and photographers.</h2>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span>01</span>
+                        <h3>Create an account</h3>
+                        <p>Register as a customer or photographer.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span>02</span>
+                        <h3>Book with confidence</h3>
+                        <p>Customers can search, add to cart, and complete fake payment.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span>03</span>
+                        <h3>Track requests</h3>
+                        <p>Photographers can see customer booking details from their dashboard.</p>
+                    </article>
+                </div>
+            </section>
+        {% endif %}
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

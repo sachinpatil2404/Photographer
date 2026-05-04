@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "_nav.html" %}
+
+    <main class="page-shell">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="panel">
+            <p class="eyebrow">Confirmed bookings</p>
+            <h1>Your Booked Photographers</h1>
+
+            {% if bookings %}
+                <div class="results">
+                    {% for booking in bookings %}
+                        <article class="result-card">
+                            <div>
+                                <h2>{{ booking[1] }}</h2>
+                                <p class="muted">{{ booking[4] }} photographer in {{ booking[2] }}</p>
+                                <p class="muted">Booking date: {{ booking[5] }}</p>
+                            </div>
+                            <p class="price">Rs. {{ booking[3] }}<span>/hour</span></p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">No bookings yet. Complete fake payment from your cart to create a booking.</p>
+                <a class="button" href="{{ url_for('home') }}">Browse Photographers</a>
+            {% endif %}
+        </section>
+    </main>
+    {% include "_footer.html" %}`r`n</body>
+</html>

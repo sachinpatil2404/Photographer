@@ -1,0 +1,41 @@
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a class="brand footer-logo" href="{{ url_for('home') }}">PhotographerClub</a>
+            <p>Connecting customers with local photographers for weddings, portraits, events, and creative shoots.</p>
+        </div>
+
+        <div class="footer-links">
+            <div>
+                <h3>Platform</h3>
+                <a href="{{ url_for('home') }}">Home</a>
+                {% if session.get('role') == 'customer' %}
+                    <a href="{{ url_for('search') }}">Search</a>
+                    <a href="{{ url_for('cart') }}">Cart</a>
+                    <a href="{{ url_for('bookings') }}">Bookings</a>
+                {% elif session.get('role') == 'photographer' %}
+                    <a href="{{ url_for('photographer_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('add_photographer') }}">Profile</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </div>
+            <div>
+                <h3>Services</h3>
+                <span>Wedding Photography</span>
+                <span>Portrait Sessions</span>
+                <span>Event Coverage</span>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <span>support@photographerclub.com</span>
+                <span>Mumbai, India</span>
+                <span>Demo booking platform</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 PhotographerClub. All rights reserved.</p>
+    </div>
+</footer>
