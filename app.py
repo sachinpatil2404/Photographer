@@ -2,10 +2,17 @@ from flask import Flask, flash, redirect, render_template, request, session, url
 from mysql.connector import Error
 
 from db_config import get_db_connection
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "change-this-secret-key"
 
+
+app.secret_key = os.getenv(
+    "SECRET_KEY",
+    "change-this-secret-key"
+)
 
 def fetch_all(query, params=None):
     db = get_db_connection()
